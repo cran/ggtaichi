@@ -51,7 +51,7 @@ show_animation <- function(p, nframes = 24, fps = 10,
   }
 }
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = "An animated grid of taichi glyphs, COVID categories across and four states down, cycling through weeks 1 to 8 as the Twitter and Google fills change."----
 states_small <- subset(states_tg, week <= 8)
 
 p <- ggplot(states_small, aes(x = category, y = state)) +
@@ -63,7 +63,7 @@ p <- ggplot(states_small, aes(x = category, y = state)) +
 show_animation(p, nframes = 24)
 # and to save it:  anim_save("taichi.gif", p)
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = "The same weekly animation drawn with square cells, so every glyph fills its cell evenly."----
 p_fixed <- ggplot(states_small, aes(x = category, y = state)) +
   geom_taichi(yin = Twitter, yang = Google) +
   coord_fixed() +
@@ -72,7 +72,7 @@ p_fixed <- ggplot(states_small, aes(x = category, y = state)) +
 
 show_animation(p_fixed, nframes = 24, width = 560, height = 420)
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = "A single taichi glyph with eyes turning a full circle, each eye riding in its own fish's head."----
 spin <- data.frame(
   x = 1, y = 1, yin = 5, yang = 5,
   frame = 1:36
